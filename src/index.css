@@ -38,7 +38,7 @@ a:focus-visible { outline: 2px solid #15574d; outline-offset: 4px; }
 .intro h1 { font-size: clamp(4rem, 11vw, 8.5rem); letter-spacing: -.077em; line-height: .96; margin: .06em 0; }
 .specialty { font-size: clamp(1.35rem, 4vw, 2.4rem); line-height: 1.2; margin: .45em 0; }
 .intro p { max-width: 50ch; }
-.intro img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
+.intro img { display: block; width: 100%; height: auto; aspect-ratio: 50 / 43; object-fit: cover; object-position: center top; border-radius: 2px; }
 .intro-links { margin-top: 26px; }
 .primary-link { background: #163f38; color: #fff; padding: 11px 18px; border-radius: 3px; text-decoration: none; }
 .primary-link:hover { background: #24574e; }
