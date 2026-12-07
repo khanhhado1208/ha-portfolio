@@ -4,6 +4,7 @@ import { BlogDetail } from "./Pages/Blog/BlogDetail";
 import { Projects } from "./Pages/Projects/Projects";
 import portrait from "./assets/profile.webp";
 import surveyDemo from "./assets/synthetic-survey.svg";
+import esp32Interfaces from "./assets/esp32-interfaces.svg";
 
 const github = "https://github.com/khanhhado1208";
 const linkedin = "https://www.linkedin.com/in/hakhanhdo/";
@@ -109,6 +110,13 @@ function SelectedWork() {
         <article className="work-card">
           <p className="eyebrow">Computer vision</p>
           <h3>Custom Object Detection</h3>
+          <figure className="project-figure compact-figure">
+            <img src="https://github.com/user-attachments/assets/36fca0c8-13c8-428f-8f8b-485214d0ccc1"
+              width="556" height="555" loading="lazy"
+              alt="Example Faster R-CNN prediction showing a bounding box around a cat"
+            />
+            <figcaption>One inference example. The score is the detector’s confidence for that prediction.</figcaption>
+          </figure>
           <p>Fine-tuned a Faster R-CNN detector in TensorFlow 2 on a labeled image dataset.</p>
           <p className="stack">TensorFlow 2 · Faster R-CNN · Transfer learning</p>
           <a href={github + "/Cat-Detection-with-TensorFlow-Object-Detection-API"}>Project repository ↗</a>
@@ -116,6 +124,12 @@ function SelectedWork() {
         <article className="work-card">
           <p className="eyebrow">Embedded systems</p>
           <h3>ESP32 UART and WebSocket Integration</h3>
+          <figure className="project-figure compact-figure">
+            <img src={esp32Interfaces} width="640" height="400" loading="lazy"
+              alt="The browser communicates with an ESP32 web server over WebSocket. Two ESP32 boards communicate over UART."
+            />
+            <figcaption>Architecture diagram based on the project’s browser interface and UART firmware.</figcaption>
+          </figure>
           <p>An embedded systems project connecting ESP32 hardware and a JavaScript interface for data retrieval and remote control.</p>
           <p className="stack">ESP-IDF · Embedded C · UART · WebSocket</p>
           <a href={github + "/UART-and-WebSocket-Connectivity-using-ESP32-in-Embedded-C-and-JavaScript"}>Project repository ↗</a>
