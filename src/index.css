@@ -109,3 +109,32 @@ a:focus-visible { outline: 2px solid #185c7a; outline-offset: 4px; }
   .intro, .background-grid, .work-grid { grid-template-columns: 1fr; }
   .profile img { max-width: 185px; }
 }
+
+.academic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 205px) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 58px);
+  align-items: start;
+  padding: 34px 0;
+}
+.academic-layout .profile {
+  position: sticky;
+  top: 24px;
+  padding: 16px;
+  background: #e7eef1;
+  border-radius: 12px;
+}
+.academic-content .career-section {
+  margin-top: 24px;
+  padding: 20px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #dae2e7;
+  border-radius: 0;
+}
+.academic-content .career-list li:last-child { padding-bottom: 0; }
+
+@media (max-width: 650px) {
+  .academic-layout { grid-template-columns: 1fr; padding: 24px 0; }
+  .academic-layout .profile { position: static; }
+}

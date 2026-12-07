@@ -41,7 +41,7 @@ function renderCareerSection(title, entries) {
 function Home() {
   return (
     <main className="portfolio-main">
-      <section className="intro" aria-labelledby="name">
+      <div className="academic-layout">
         <aside className="profile" aria-label="Profile and contact">
           <img src={portrait} width="400" height="400" alt="Ha Do" />
           <p className="affiliation">University of Technology Nuremberg<br />Nürnberg, Germany</p>
@@ -51,19 +51,19 @@ function Home() {
             <a href={linkedin}>LinkedIn</a>
           </div>
         </aside>
-        <div className="bio">
-          <h1 id="name">Ha Do</h1>
-          <p className="specialty">MSc student in Artificial Intelligence and Robotics</p>
-          <h2>About</h2>
-          <p>I study Artificial Intelligence and Robotics at the University of Technology Nuremberg. My MSc thesis research at the University of Turku explores how multiple UAVs can build a shared semantic map and coordinate a river survey in simulation.</p>
-          <p>My interests include robotic perception, semantic mapping, and autonomous navigation. My projects include simulation studies and vision-based navigation on a physical indoor drone course.</p>
+        <div className="academic-content">
+          <section className="bio" aria-labelledby="name">
+            <h1 id="name">Ha Do</h1>
+            <p className="specialty">MSc student in Artificial Intelligence and Robotics</p>
+            <h2>About</h2>
+            <p>My MSc thesis research at the University of Turku explores how multiple UAVs can build a shared semantic map and coordinate a river survey in simulation.</p>
+            <p>I’m interested in robotic perception, semantic mapping, and autonomous navigation, from simulation studies to vision-based control on a physical indoor drone course.</p>
+          </section>
+          {renderCareerSection("Education", education)}
+          {renderCareerSection("Experience", experience)}
+          <SelectedWork />
         </div>
-      </section>
-      <div className="background-grid">
-        {renderCareerSection("Education", education)}
-        {renderCareerSection("Experience", experience)}
       </div>
-      <SelectedWork />
     </main>
   );
 }
