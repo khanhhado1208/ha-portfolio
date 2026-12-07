@@ -3,6 +3,7 @@ import { Blog } from "./Pages/Blog/Blog";
 import { BlogDetail } from "./Pages/Blog/BlogDetail";
 import { Projects } from "./Pages/Projects/Projects";
 import portrait from "./assets/profile.webp";
+import surveyDemo from "./assets/synthetic-survey.svg";
 
 const github = "https://github.com/khanhhado1208";
 const linkedin = "https://www.linkedin.com/in/hakhanhdo/";
@@ -73,23 +74,37 @@ function SelectedWork() {
     <section className="selected-work" aria-labelledby="work-title">
       <h2 id="work-title">Selected projects</h2>
       <div className="work-grid">
-        <article className="work-card">
-          <p className="eyebrow">MSc thesis research · Simulation</p>
+        <article className="work-card work-card-featured">
+          <p className="eyebrow">MSc thesis research · University of Turku</p>
           <h3>Multi-UAV Semantic River Survey</h3>
-          <p>Three simulated UAVs use camera observations to build a shared semantic map and coordinate a river survey. The research examines how map-based stopping criteria behave when parts of the survey area are disconnected.</p>
-          <p className="stack">Python · Camera geometry · Semantic mapping</p>
+          <p>Three simulated UAVs project camera observations into a shared map and use frontiers to plan where to survey next. I study when the map-based stopping criterion can leave disconnected water unobserved.</p>
+          <figure className="project-figure">
+            <a href={surveyDemo} aria-label="View the full synthetic survey illustration">
+              <img src={surveyDemo} width="640" height="435" loading="lazy"
+                alt="Synthetic semantic maps after one and three observations, followed by a buffered UAV motion example"
+              />
+            </a>
+            <figcaption>Synthetic example of shared-map updates and separation filtering. Generated from simple inputs for illustration.</figcaption>
+          </figure>
+          <p className="stack">Python · Camera projection · Frontier planning</p>
         </article>
-        <article className="work-card">
-          <img className="project-image"
-            src="https://raw.githubusercontent.com/khanhhado1208/Tello-yolo-gate-navigation/main/docs/images/yolo_detection_demo.jpeg"
-            alt="YOLO detecting gates on the indoor Tello flight course"
-            loading="lazy"
-          />
+        <article className="work-card work-card-featured">
           <p className="eyebrow">Robotics project · Indoor hardware</p>
           <h3>Tello Gate Navigation</h3>
-          <p>A DJI/Ryze Tello uses YOLO detections, PID alignment, and a ROS 2 state machine to navigate an indoor gate course.</p>
+          <p>A DJI/Ryze Tello uses YOLO detections, PID yaw and altitude alignment, and a ROS 2 state machine to navigate an indoor gate course.</p>
+          <figure className="project-figure">
+            <img className="project-image"
+              src="https://raw.githubusercontent.com/khanhhado1208/Tello-yolo-gate-navigation/main/docs/images/yolo_detection_demo.jpeg"
+              alt="YOLO detecting gates on the indoor Tello flight course"
+              loading="lazy"
+            />
+            <figcaption>Gate detections from the camera stream on the physical indoor course.</figcaption>
+          </figure>
           <p className="stack">ROS 2 · YOLO · PID control</p>
-          <a href={github + "/Tello-yolo-gate-navigation"}>Code and flight demo ↗</a>
+          <div className="project-links">
+            <a className="flight-link" href={github + "/Tello-yolo-gate-navigation/blob/main/media/tello_gate_navigation_demo.mp4"}>Watch the flight demo ↗</a>
+            <a href={github + "/Tello-yolo-gate-navigation"}>View source code ↗</a>
+          </div>
         </article>
         <article className="work-card">
           <p className="eyebrow">Computer vision</p>

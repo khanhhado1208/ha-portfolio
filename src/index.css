@@ -138,3 +138,26 @@ a:focus-visible { outline: 2px solid #185c7a; outline-offset: 4px; }
   .academic-layout { grid-template-columns: 1fr; padding: 24px 0; }
   .academic-layout .profile { position: static; }
 }
+
+.work-card-featured { grid-column: 1 / -1; }
+.work-card-featured h3 { font-size: 1.35rem; }
+.project-figure { margin: 14px 0 12px; }
+.project-figure a { display: block; margin: 0; }
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 640px;
+  aspect-ratio: auto;
+  border-radius: 7px;
+}
+.project-figure figcaption { margin-top: 6px; color: #4a5b67; font-size: .86rem; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; }
+.project-links .flight-link {
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: #185c7a;
+  color: #fff;
+  text-decoration: none;
+}
+.project-links .flight-link:hover { text-decoration: underline; }
