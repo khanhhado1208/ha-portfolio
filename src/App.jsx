@@ -2,7 +2,7 @@ import { HashRouter, Link, Route, Routes } from "react-router-dom";
 import { Blog } from "./Pages/Blog/Blog";
 import { BlogDetail } from "./Pages/Blog/BlogDetail";
 import { Projects } from "./Pages/Projects/Projects";
-import portrait from "./assets/profile.jpeg";
+import portrait from "./assets/profile.webp";
 
 const github = "https://github.com/khanhhado1208";
 const linkedin = "https://www.linkedin.com/in/hakhanhdo/";
@@ -22,7 +22,7 @@ function Home() {
             <a href={linkedin}>Connect on LinkedIn</a>
           </div>
         </div>
-        <img src={portrait} width="1089" height="1050" alt="Ha Do" />
+        <img src={portrait} width="400" height="400" alt="Ha Do" />
       </section>
       <SelectedWork />
       <section className="experience" aria-labelledby="experience-title">
