@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { blogsData } from "./blogsData";
 import "./BlogDetail.css";
@@ -26,7 +26,7 @@ export const BlogDetail = () => {
     return (
       <div className="blog-detail">
         <h1>Blog not found</h1>
-        <p>The blog you're looking for does not exist or has been removed.</p>
+        <p>The blog you’re looking for does not exist or has been removed.</p>
       </div>
     );
   }

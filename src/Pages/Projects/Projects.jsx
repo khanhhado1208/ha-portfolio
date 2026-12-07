@@ -75,7 +75,7 @@ export const Projects = () => {
     <div className="projects-container">
       <h2>My Projects</h2>
       <h3>
-        Welcome to my Projects! I'm actively working on ideas and prototypes
+        Welcome to my Projects! I’m actively working on ideas and prototypes
         related to robotics, autonomous systems, and software engineering. In
         the near future, this section will feature implementations of ROS-based
         systems, C++ algorithms, and other innovative solutions. Stay tuned as
