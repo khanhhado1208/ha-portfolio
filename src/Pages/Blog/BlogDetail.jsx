@@ -1,106 +1,49 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useParams } from "react-router-dom";
 import { blogsData } from "./blogsData";
+import "./Blog.css";
 import "./BlogDetail.css";
 
 export const BlogDetail = () => {
   const { id } = useParams();
   const blog = blogsData.find((item) => item.id === id);
 
-  const [htmlContent, setHtmlContent] = useState("");
-
-  // Fetch blog HTML content
   useEffect(() => {
-    if (blog?.htmlPath) {
-      fetch(blog.htmlPath)
-        .then((response) => {
-          if (!response.ok) throw new Error("Failed to load HTML content");
-          return response.text();
-        })
-        .then((data) => setHtmlContent(data))
-        .catch((error) => console.error("Error loading HTML file:", error));
-    }
-  }, [blog?.htmlPath]);
-
-  if (!blog) {
-    return (
-      <div className="blog-detail">
-        <h1>Blog not found</h1>
-        <p>The blog you’re looking for does not exist or has been removed.</p>
-      </div>
-    );
-  }
+    window.scrollTo(0, 0);
+  }, [id]);
 
   return (
-    <div className="blog-detail">
-      <h1>{blog.title}</h1>
-      <p className="blog-date">{blog.date}</p>
-
-      {/* Blog Content Section */}
-      <div className="blog-content">
-        {blog.htmlPath ? (
-          <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
-        ) : (
-          <p>No content available.</p>
-        )}
-      </div>
-
-      {/* Demo Button Section */}
-      {blog.demoLink && (
-        <div className="demo-section">
-          <a
-            href={blog.demoLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="demo-button"
-          >
-            View Demo
-          </a>
-        </div>
-      )}
-
-      {/* Download Files Section */}
-      {blog.fileDownloads?.length > 0 && (
-        <div className="download-section">
-          <h3>Available Files for Download:</h3>
-          <ul>
-            {blog.fileDownloads.map((file, index) => (
-              <li key={index}>
-                <a
-                  href={file.filePath}
-                  download={file.fileName}
-                  className="download-link"
-                  aria-label={`Download ${file.fileName}`}
-                >
-                  📥 {file.fileName}
-                </a>
-              </li>
+    <main className="portfolio-main writing-page">
+      <Link to="/blog" className="writing-back">← All writing</Link>
+      {blog ? (
+        <article>
+          <header className="writing-header">
+            <p className="eyebrow">{blog.date}</p>
+            <h1>{blog.title}</h1>
+            <p>{blog.excerpt}</p>
+          </header>
+          <nav className="writing-resources" aria-label="Article resources">
+            {blog.htmlPath && <a href={blog.htmlPath} target="_blank" rel="noreferrer">Open full report ↗</a>}
+            {blog.demoLink && <a href={blog.demoLink} target="_blank" rel="noreferrer">View demo ↗</a>}
+            {blog.sourceCode?.map(({ filePath, fileName }) => (
+              <a key={filePath} href={filePath} target="_blank" rel="noreferrer">{fileName} ↗</a>
             ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Source Code Section */}
-      {blog.sourceCode?.length > 0 && (
-        <div className="source-code-section">
-          <h3>Source Code:</h3>
-          <ul>
-            {blog.sourceCode.map((source, index) => (
-              <li key={index}>
-                <a
-                  href={source.filePath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="source-code-link"
-                  aria-label={`View ${source.fileName}`}
-                >
-                  💻 {source.fileName}
-                </a>
-              </li>
+            {blog.fileDownloads?.map(({ filePath, fileName }) => (
+              <a key={filePath} href={filePath} download={fileName}>Download {fileName}</a>
             ))}
-          </ul>
-        </div>
+          </nav>
+          {blog.htmlPath && (
+            <iframe
+              className="writing-report"
+              title={blog.title}
+              src={blog.htmlPath}
+              sandbox="allow-scripts"
+            />
+          )}
+        </article>
+      ) : (
+        <header className="writing-header"><h1>Article not found</h1></header>
       )}
-    </div>
+    </main>
   );
 };

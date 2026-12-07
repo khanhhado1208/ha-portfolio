@@ -1,87 +1,22 @@
-.blog-detail {
-  max-width: 100%; 
-  width: 100%;
-  margin: 0; 
-  padding: 20px; 
-  box-sizing: border-box;
-  background-color: #f4f4f4; 
-}
-
-.blog-detail h1 {
-  font-size: 2rem;
-  margin-bottom: 10px;
-  color: #333; /* Adjust text color for readability */
-}
-
-.blog-date {
-  font-size: 0.9rem;
-  color: #888;
-  margin-bottom: 20px;
-}
-
-.blog-content {
-  max-width: 100%; 
-  width: 100%;
-  margin: 0 auto; /* Center the content horizontally */
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #f8faf9; 
-  border-radius: 8px; 
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
-}
-
-.download-section,
-.source-code-section {
-  margin-top: 30px;
-}
-
-.download-section h3,
-.source-code-section h3 {
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-  color: #333; 
-}
-
-.download-link,
-.source-code-link {
-  color: #0056b3;
-  text-decoration: none;
-  font-size: auto;
-}
-
-.download-link:hover,
-.source-code-link:hover {
-  text-decoration: underline;
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-}
-
-ul li {
-  margin-bottom: 10px;
-}
-
-.demo-section {
-  margin-top: 20px;
-  text-align: center;
-}
-
-.demo-button {
+.writing-back {
   display: inline-block;
-  padding: 10px 20px;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(to right, #673ab7, #1e88e5);
-  border-radius: 5px;
-  text-decoration: none;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  margin-bottom: 16px;
+  font-size: .92rem;
 }
 
-.demo-button:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(to right, #512da8, #1565c0);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+.writing-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 16px 0;
+  font-size: .93rem;
+}
+
+.writing-report {
+  display: block;
+  width: 100%;
+  height: clamp(380px, 72vh, 760px);
+  border: 1px solid #dae2e7;
+  border-radius: 10px;
+  background: #fff;
 }

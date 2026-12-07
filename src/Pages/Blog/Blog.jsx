@@ -1,51 +1,32 @@
-
-import { useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { blogsData } from "./blogsData";
 import "./Blog.css";
 
-export const Blog = () => {
-  const [activeBlog, setActiveBlog] = useState(null);
+const newestFirst = [...blogsData].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
-  const handleHover = (id) => {
-    setActiveBlog(id);
-  };
+export const Blog = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
-    <div className="blog-container">
-      <h2>My Blog</h2>
-      <h3>
-        Welcome to my blog! Here, I share reports and insights from my studies
-        in data analysis, along with other topics I find interesting. Stay
-        tuned for updates!
-      </h3>
-      <p className="note">
-        Some of my reports, like those written in R or Jupyter Lab, are
-        better suited for this blog format instead of the Projects section.
-      </p>
-      <div className="blog-list">
-        {blogsData.map((blog) => (
-          <Link
-            key={blog.id}
-            to={`/blog/${blog.id}`}
-            className={`blog-item ${activeBlog === blog.id ? "active" : ""}`}
-            onMouseEnter={() => handleHover(blog.id)}
-            onMouseLeave={() => setActiveBlog(null)}
-          >
-            <img
-              src={blog.thumbnail}
-              alt={blog.title}
-              className="blog-thumbnail"
-            />
-            <div className="blog-content">
-              <h2>{blog.title}</h2>
+    <main className="portfolio-main writing-page">
+      <header className="writing-header">
+        <h1>Writing</h1>
+        <p>Technical reports and project notes on computer vision, statistics, and data analysis.</p>
+      </header>
+      <ol className="writing-list">
+        {newestFirst.map((blog) => (
+          <li key={blog.id} className="writing-entry">
+            <p className="eyebrow">{blog.date}</p>
+            <div>
+              <h2><Link to={`/blog/${blog.id}`}>{blog.title}</Link></h2>
               <p>{blog.excerpt}</p>
-              <p className="blog-date">{blog.date}</p>
-              <span className="read-more">Read More →</span>
             </div>
-          </Link>
+          </li>
         ))}
-      </div>
-    </div>
+      </ol>
+    </main>
   );
 };
