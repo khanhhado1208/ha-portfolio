@@ -8,6 +8,36 @@ const github = "https://github.com/khanhhado1208";
 const linkedin = "https://www.linkedin.com/in/hakhanhdo/";
 const email = "mailto:khanhhado1208@gmail.com";
 
+const education = [
+  ["University of Technology Nuremberg", "MSc · Artificial Intelligence and Robotics", "Oct 2026 – present", "Nürnberg, Germany"],
+  ["University of Turku", "Master’s studies · Robotics and Autonomous Systems", "Aug 2024 – present", "Turku, Finland · MSc thesis research on multi-UAV semantic survey"],
+  ["Metropolia University of Applied Sciences", "BEng · Smart IoT Systems", "Aug 2021 – Jun 2024", "Finland · Bachelor’s thesis on LabVIEW-based virtual prototyping of a robotic arm"],
+];
+
+const experience = [
+  ["Aion Power", "Software Trainee", "Nov 2023 – Feb 2024", "Tuusula, Finland · LabVIEW development support, software testing, and documentation"],
+  ["Konecranes", "Industry Project Course", "Sep 2023 – Dec 2023", "Hyvinkää, Finland · ESP32 industrial automation prototype using UART and Wi-Fi"],
+  ["Konecranes", "Software Design Trainee", "May 2023 – Aug 2023", "Hyvinkää, Finland · Embedded software development and testing for industrial controls"],
+];
+
+function renderCareerSection(title, entries) {
+  return (
+    <section className="career-section" aria-label={title}>
+      <h2>{title}</h2>
+      <ol className="career-list">
+        {entries.map(([organization, role, period, detail]) => (
+          <li key={role}>
+            <p className="eyebrow">{period}</p>
+            <h3>{organization}</h3>
+            <p className="role">{role}</p>
+            <p className="detail">{detail}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <main className="portfolio-main">
@@ -29,12 +59,11 @@ function Home() {
           <p>My interests include robotic perception, semantic mapping, and autonomous navigation. My projects include simulation studies and vision-based navigation on a physical indoor drone course.</p>
         </div>
       </section>
+      <div className="background-grid">
+        {renderCareerSection("Education", education)}
+        {renderCareerSection("Experience", experience)}
+      </div>
       <SelectedWork />
-      <section className="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Engineering experience</h2>
-        <p><strong>Konecranes</strong> · Embedded software development and testing for industrial controls, plus an ESP32 integration project.</p>
-        <p><strong>Aion Power</strong> · LabVIEW development support, testing, and technical documentation.</p>
-      </section>
     </main>
   );
 }
@@ -51,6 +80,11 @@ function SelectedWork() {
           <p className="stack">Python · Camera geometry · Semantic mapping</p>
         </article>
         <article className="work-card">
+          <img className="project-image"
+            src="https://raw.githubusercontent.com/khanhhado1208/Tello-yolo-gate-navigation/main/docs/images/yolo_detection_demo.jpeg"
+            alt="YOLO detecting gates on the indoor Tello flight course"
+            loading="lazy"
+          />
           <p className="eyebrow">Robotics project · Indoor hardware</p>
           <h3>Tello Gate Navigation</h3>
           <p>A DJI/Ryze Tello uses YOLO detections, PID alignment, and a ROS 2 state machine to navigate an indoor gate course.</p>
@@ -63,6 +97,13 @@ function SelectedWork() {
           <p>Fine-tuned a Faster R-CNN detector in TensorFlow 2 on a labeled image dataset.</p>
           <p className="stack">TensorFlow 2 · Faster R-CNN · Transfer learning</p>
           <a href={github + "/Cat-Detection-with-TensorFlow-Object-Detection-API"}>Project repository ↗</a>
+        </article>
+        <article className="work-card">
+          <p className="eyebrow">Embedded systems</p>
+          <h3>ESP32 UART and WebSocket Integration</h3>
+          <p>An embedded systems project connecting ESP32 hardware and a JavaScript interface for data retrieval and remote control.</p>
+          <p className="stack">ESP-IDF · Embedded C · UART · WebSocket</p>
+          <a href={github + "/UART-and-WebSocket-Connectivity-using-ESP32-in-Embedded-C-and-JavaScript"}>Project repository ↗</a>
         </article>
       </div>
     </section>
