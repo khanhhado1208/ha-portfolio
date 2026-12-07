@@ -11,7 +11,7 @@ const email = "mailto:khanhhado1208@gmail.com";
 
 const education = [
   ["University of Technology Nuremberg", "MSc · Artificial Intelligence and Robotics", "Oct 2026 – present", "Nürnberg, Germany"],
-  ["University of Turku", "Master’s studies · Robotics and Autonomous Systems", "Aug 2024 – present", "Turku, Finland · MSc thesis research on multi-UAV semantic survey"],
+  ["University of Turku", "Master’s studies · Robotics and Autonomous Systems", "Aug 2024 – present", "Turku, Finland · MSc thesis research on multi-UAV semantic survey · Expected graduation March 2027"],
   ["Metropolia University of Applied Sciences", "BEng · Smart IoT Systems", "Aug 2021 – Jun 2024", "Finland · Bachelor’s thesis on LabVIEW-based virtual prototyping of a robotic arm"],
 ];
 
