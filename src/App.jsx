@@ -12,17 +12,22 @@ function Home() {
   return (
     <main className="portfolio-main">
       <section className="intro" aria-labelledby="name">
-        <div>
-          <p className="eyebrow">Nürnberg, Germany</p>
-          <h1 id="name">Ha Do</h1>
-          <p className="specialty">Robotics &amp; Computer Vision</p>
-          <p>I study Artificial Intelligence and Robotics at the University of Technology Nuremberg. My MSc thesis research at the University of Turku focuses on semantic mapping and coordination for multi-UAV surveys.</p>
-          <div className="intro-links">
-            <Link to="/research" className="primary-link">Explore my projects</Link>
-            <a href={linkedin}>Connect on LinkedIn</a>
+        <aside className="profile" aria-label="Profile and contact">
+          <img src={portrait} width="400" height="400" alt="Ha Do" />
+          <p className="affiliation">University of Technology Nuremberg<br />Nürnberg, Germany</p>
+          <div className="profile-links">
+            <a href={email}>Email</a>
+            <a href={github}>GitHub</a>
+            <a href={linkedin}>LinkedIn</a>
           </div>
+        </aside>
+        <div className="bio">
+          <h1 id="name">Ha Do</h1>
+          <p className="specialty">MSc student in Artificial Intelligence and Robotics</p>
+          <h2>About</h2>
+          <p>I study Artificial Intelligence and Robotics at the University of Technology Nuremberg. My MSc thesis research at the University of Turku explores how multiple UAVs can build a shared semantic map and coordinate a river survey in simulation.</p>
+          <p>My interests include robotic perception, semantic mapping, and autonomous navigation. My projects include simulation studies and vision-based navigation on a physical indoor drone course.</p>
         </div>
-        <img src={portrait} width="400" height="400" alt="Ha Do" />
       </section>
       <SelectedWork />
       <section className="experience" aria-labelledby="experience-title">
