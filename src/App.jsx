@@ -1,7 +1,7 @@
 import { HashRouter, Link, Route, Routes } from "react-router-dom";
 import { Blog } from "./Pages/Blog/Blog";
 import { BlogDetail } from "./Pages/Blog/BlogDetail";
-import { Projects } from "./Pages/Projects/Projects";
+
 import portrait from "./assets/profile.webp";
 import surveyDemo from "./assets/synthetic-survey.svg";
 import esp32Interfaces from "./assets/esp32-interfaces.svg";
@@ -58,7 +58,7 @@ function Home() {
             <h1 id="name">Ha Do</h1>
             <p className="specialty">MSc student in Artificial Intelligence and Robotics</p>
             <h2>About</h2>
-            <p>My MSc thesis research at the University of Turku explores how multiple UAVs can build a shared semantic map and coordinate a river survey in simulation.</p>
+            <p>I study AI and robotics in Nuremberg and am completing my MSc thesis at the University of Turku. I’m looking for working student or research internship roles in Germany or Finland.</p>
             <p>I’m interested in robotic perception, semantic mapping, and autonomous navigation, from simulation studies to vision-based control on a physical indoor drone course.</p>
           </section>
           {renderCareerSection("Education", education)}
@@ -78,7 +78,7 @@ function SelectedWork() {
         <article className="work-card work-card-featured">
           <p className="eyebrow">MSc thesis research · University of Turku</p>
           <h3>Multi-UAV Semantic River Survey</h3>
-          <p>Three simulated UAVs project camera observations into a shared map and use frontiers to plan where to survey next. I study when the map-based stopping criterion can leave disconnected water unobserved.</p>
+          <p>When can three UAVs stop surveying a river? In simulation, I compare a frontier planner’s stopping decision with a reference water mask. This reveals where the shared map can miss a disconnected channel.</p>
           <figure className="project-figure">
             <a href={surveyDemo} aria-label="View the full synthetic survey illustration">
               <img src={surveyDemo} width="640" height="435" loading="lazy"
@@ -154,7 +154,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/research" element={<main className="portfolio-main project-page"><SelectedWork /></main>} />
-        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects" element={<main className="portfolio-main project-page"><SelectedWork /></main>} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:id" element={<BlogDetail />} />
         <Route path="/contact" element={<main className="portfolio-main project-page"><h1>Contact</h1><a href={email}>Email Ha Do</a></main>} />
