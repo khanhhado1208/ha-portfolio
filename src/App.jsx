@@ -77,8 +77,8 @@ function SelectedWork() {
       <div className="work-grid">
         <article className="work-card work-card-featured">
           <p className="eyebrow">MSc thesis research · University of Turku</p>
-          <h3>Multi-UAV Semantic River Survey</h3>
-          <p>When can three UAVs stop surveying a river? In simulation, I compare a frontier planner’s stopping decision with a reference water mask. This reveals where the shared map can miss a disconnected channel.</p>
+          <h3>Multi-UAV Semantic River Survey with Frontier-Based Exploration</h3>
+          <p>When can three UAVs stop surveying a river? I compare stopping decisions on a shared map with the fraction of reference water cells observed. In simulation, a disconnected channel could remain unseen even after the planner declared the survey complete.</p>
           <figure className="project-figure">
             <a href={surveyDemo} aria-label="View the full synthetic survey illustration">
               <img src={surveyDemo} width="640" height="435" loading="lazy"
@@ -87,7 +87,7 @@ function SelectedWork() {
             </a>
             <figcaption>Synthetic example of shared-map updates and separation filtering. Generated from simple inputs for illustration.</figcaption>
           </figure>
-          <p className="stack">Python · Camera projection · Frontier planning</p>
+          <p className="stack">Python · RGB-D mapping · A* routing · Simulation</p>
         </article>
         <article className="work-card work-card-featured">
           <p className="eyebrow">Robotics project · Indoor hardware</p>
