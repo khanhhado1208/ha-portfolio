@@ -88,6 +88,7 @@ function SelectedWork() {
             <figcaption>Synthetic example of shared-map updates and separation filtering. Generated from simple inputs for illustration.</figcaption>
           </figure>
           <p className="stack">Python · RGB-D mapping · A* routing · Simulation</p>
+          <a href={github + "/multi-uav-frontier-river-survey"}>View research code and results ↗</a>
         </article>
         <article className="work-card work-card-featured">
           <p className="eyebrow">Robotics project · Indoor hardware</p>
