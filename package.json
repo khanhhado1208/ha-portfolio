@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://khanhhado1208.github.io/ha-portfolio",
+  "homepage": "https://khanhhado1208.github.io/ha-portfolio/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
