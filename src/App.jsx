@@ -3,10 +3,11 @@ import { Blog } from "./Pages/Blog/Blog";
 import { BlogDetail } from "./Pages/Blog/BlogDetail";
 
 import portrait from "./assets/profile.webp";
-import surveyDemo from "./assets/synthetic-survey.svg";
 import esp32Interfaces from "./assets/esp32-interfaces.svg";
 
 const github = "https://github.com/khanhhado1208";
+const surveyRepo = github + "/multi-uav-frontier-river-survey";
+const surveyDemo = "https://raw.githubusercontent.com/khanhhado1208/multi-uav-frontier-river-survey/3a0729a12c37847c4245d42d8d67219a2eb65f30/docs/media/survey_demo_5x.gif";
 const linkedin = "https://www.linkedin.com/in/hakhanhdo/";
 const email = "mailto:khanhhado1208@gmail.com";
 
@@ -78,17 +79,17 @@ function SelectedWork() {
         <article className="work-card work-card-featured">
           <p className="eyebrow">MSc thesis research · University of Turku</p>
           <h3>Multi-UAV Semantic River Survey with Frontier-Based Exploration</h3>
-          <p>When can three UAVs stop surveying a river? I compare stopping decisions on a shared map with the fraction of reference water cells observed. In simulation, a disconnected channel could remain unseen even after the planner declared the survey complete.</p>
+          <p>When can three UAVs stop surveying a river? I reproduced 1,064 offline missions and studied a separate set of live simulations. On Oulankajoki, all 20 confirmatory runs with ideal labels declared completion while parts of the river remained unseen.</p>
           <figure className="project-figure">
-            <a href={surveyDemo} aria-label="View the full synthetic survey illustration">
-              <img src={surveyDemo} width="640" height="435" loading="lazy"
-                alt="Synthetic semantic maps after one and three observations, followed by a buffered UAV motion example"
+            <a href={surveyRepo + "#watch-a-survey"} aria-label="Watch the Ounasjoki simulation and inspect the mission dashboard">
+              <img src={surveyDemo} width="760" height="397" loading="lazy"
+                alt="Three simulated UAVs surveying Ounasjoki alongside RGB views and their shared semantic map"
               />
             </a>
-            <figcaption>Synthetic example of shared-map updates and separation filtering. Generated from simple inputs for illustration.</figcaption>
+            <figcaption>Ounasjoki in Unreal Engine at 5× speed. This demonstration on a training river is separate from the scored missions.</figcaption>
           </figure>
-          <p className="stack">Python · RGB-D mapping · A* routing · Simulation</p>
-          <a href={github + "/multi-uav-frontier-river-survey"}>View research code and results ↗</a>
+          <p className="stack">Python · SegFormer · RGB-D mapping · A* routing · Project AirSim</p>
+          <a href={surveyRepo}>Research code and results ↗</a>
         </article>
         <article className="work-card work-card-featured">
           <p className="eyebrow">Robotics project · Indoor hardware</p>
